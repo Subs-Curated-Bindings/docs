@@ -50,12 +50,51 @@ Installing the Enhanced binds is very simple but due to game bugs or slight user
 
 That's intended, not broken. The profile ships against the device GUIDs of the sticks I exported on, so your hardware needs to be matched in before binds appear.
 
-In Joystick Gremlin, open **Tools → Swap Devices**. You'll see your physical devices on the left, and what devices they're assigned to on the right. Contrary to its name, you aren't necessarily "swapping" devices; you are syncing them. Press the white box to the right of your first physical stick, then move an axis on that stick. Then **STOP** and double-check that the physical sticks didn't reorder themselves. If they did, redo the first device, and possibly the second.
+In Joystick Gremlin, open **Tools → Swap Devices**. Contrary to its name, you aren't really "swapping" devices; you are syncing my sticks to yours. For each stick:
 
-**Save the profile afterwards** by clicking the Save icon in the toolbar — the page with a down arrow on it. Ctrl+S won't do anything in JG; the toolbar icon is the only save. Without the save, every time JG starts you'll be back to a blank-looking profile and have to redo this.
+1. **From profile device:** pick the stick the profile was built on. Each entry shows how many actions it carries, such as `VKBsim Gladiator EVO OT L - 73 actions`.
+2. **To connected device:** pick the matching stick you have plugged in — left to left, right to right.
+3. Click **Swap Bindings**. JG tells you how many inputs it moved.
+
+Then do the same for your second stick. Screenshots are on the [Software Configuration](../general-setup/software-configuration.md#joystick-gremlin-configuration){ data-preview } page.
+
+If your stick doesn't show up under **To connected device**, JG can't see it — usually HIDHide is hiding it from JG. See [My sticks disappear from JG](../troubleshooting.md#my-sticks-disappear-from-jg-when-i-enable-hidhide){ data-preview }.
+
+**Save the profile afterwards**: click the Save icon in the toolbar (second from the left — hovering it says *Save current profile*) or use **File → Save Profile**. Ctrl+S won't do anything in JG. Without the save, every time JG starts you'll be back to a blank-looking profile and have to redo this.
 
 !!! example "Explanation"
     What you just did replaced my device IDs with your own and synced the vJoy devices to the correct sticks.
+
+## Loading the profile crashes with `IndexError: list index out of range`
+
+This one is a setting in Joystick Gremlin R16, not a broken profile. Open JG's **Settings** tab (top right) and find **vJoy Behavior**. Every line must read `vJoy N is [ ] Output` with the box **unticked**. A ticked box reads *Input*, and with both vJoy devices set to Input, every curated profile crashes on load.
+
+Untick both boxes, then load the profile again. Once it loads, check the Settings tab once more and save. Full details are in the [vJoy Behavior warning](../general-setup/software-configuration.md#joystick-gremlin-configuration){ data-preview }.
+
+!!! tip
+    On R16 you should **not** see "vJoy Device 1" or "vJoy Device 2" tabs next to your sticks. If you do, this setting is the reason.
+
+## The profile loads, but the mode says "Default" and nothing is bound
+
+My profiles don't have a mode called *Default* — they all start in **SCM Mode**. If you see *Default*, JG didn't actually load the profile, even though the file name may show in the title bar. When JG R16 hits certain errors reading a profile, it quietly opens a blank one instead and doesn't show you the error.
+
+1. Check you picked the **Joystick Gremlin Profile** file, not one of the `layout_*.xml` files (those are for Star Citizen).
+2. Re-download the profile from the release, in case your copy got damaged.
+3. Still blank? JG writes the real reason to its log file: `%USERPROFILE%\Joystick Gremlin\system.log` (paste that into the Windows Explorer address bar). **Attach that file** to your support post — without it, nobody can tell what went wrong.
+
+## I went back to an older Joystick Gremlin and it crashes on start
+
+If you see `Invalid PropertyType in lookup` or `KeyError: 'dict'` after going back to R14 or R15, the older version is tripping over a setting JG R16 saved. All versions share one settings file, and the older ones can't read R16's.
+
+1. Close Joystick Gremlin.
+2. Open `%USERPROFILE%\Joystick Gremlin\` (paste it into the Windows Explorer address bar).
+3. Rename `configuration.json` to `configuration.json.bak`.
+4. Start JG again. It makes a fresh settings file with the defaults — your profiles aren't touched. Re-check your JG settings afterwards (for example **Device change behavior**).
+
+Also re-add the older `joystick_gremlin.exe` in HIDHide's Applications list, or JG won't see your sticks — see [My sticks disappear from JG](../troubleshooting.md#my-sticks-disappear-from-jg-when-i-enable-hidhide){ data-preview }.
+
+!!! tip
+    You usually don't need to go back at all. Every current profile loads in R16.2 — most "R16 broke my profile" reports come down to the vJoy Behavior setting or a missed Swap Devices.
 
 ## I am getting a vJoy error
 
@@ -115,7 +154,7 @@ Adding an audio clip to a button is simple:
 
 Absolutely — pedals, button boxes, an SEM module on your stick, any extra HID device all follow the same flow, and if the game is already open you don't need to restart it. The core idea: the profile only uses part of what the two vJoy devices offer (16 axes, 255 buttons), so there's plenty of headroom — you map each new physical input to an **unused** vJoy slot, then bind that vJoy input in SC.
 
-One thing changed in JG R14 from older versions of Gremlin: it **no longer auto-picks the next available vJoy slot** when you add a Map to vJoy action. You have to choose a free vJoy axis (or button) explicitly. Here's the flow:
+JG R14 and R15 **don't auto-pick a vJoy slot** when you add a Map to vJoy action — you have to choose a free vJoy axis (or button) yourself. JG R16 picks the first unused one for you again, but check its pick against Step 2 anyway. Here's the flow:
 
 **Step 1. Plug in your rudder pedals (or button box).** Joystick Gremlin picks the device up and adds a tab for it along the top.
 

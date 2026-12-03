@@ -57,10 +57,10 @@ Joystick Gremlin deactivates the profile when Windows reports a device change �
 
 ### My sticks disappear from JG when I enable HIDHide
 
-HIDHide is hiding your sticks from Joystick Gremlin itself, which means the `joystick_gremlin.exe` in HIDHide's **Applications** allow-list isn't the one you're actually running. The usual cause is **two JG installs** — an old R13 plus the current R14.
+HIDHide is hiding your sticks from Joystick Gremlin itself, which means the `joystick_gremlin.exe` in HIDHide's **Applications** allow-list isn't the one you're actually running. The usual cause is **two JG installs** — an older version left behind after updating to a new one.
 
 1. Right-click the running JG's taskbar icon to see where its `.exe` actually lives.
-2. **Uninstall/delete any other Joystick Gremlin installs** (anything older than R14.x).
+2. **Uninstall/delete any other Joystick Gremlin installs** you aren't using.
 3. In HIDHide → Applications, remove the stale entry and add the `.exe` you found in step 1.
 
 ### HIDHide refuses to cloak — joy.cpl still shows physical sticks
@@ -77,6 +77,18 @@ Something else is occupying the first joystick slots. The usual culprit: **analo
 ### Fatal error when loading the JG profile (mentions a script or a drive you don't have)
 
 If the error references a `.py` file or a path like `E:\...` that doesn't exist on your machine, the profile contains a `<scripts>` block pointing at files that aren't on your system. **Re-download the profile from the release** — current releases ship without it. If you need a manual fix: open the profile XML in a text editor and replace the whole `<scripts>…</scripts>` block with `<scripts/>`.
+
+### Loading the profile crashes with `IndexError: list index out of range`
+
+JG R16's **Settings → vJoy Behavior** is set to *Input*. Untick both boxes so they read **Output**, then load the profile again — see [the FAQ entry](faq/enhanced-bindings-faq.md#loading-the-profile-crashes-with-indexerror-list-index-out-of-range){ data-preview }.
+
+### The profile loads but the mode says "Default" and nothing is bound
+
+JG didn't really load it and opened a blank profile instead. See [the FAQ entry](faq/enhanced-bindings-faq.md#the-profile-loads-but-the-mode-says-default-and-nothing-is-bound){ data-preview } — and attach `%USERPROFILE%\Joystick Gremlin\system.log` if you ask for help.
+
+### An older JG crashes on start with `Invalid PropertyType` or `KeyError: 'dict'`
+
+You went back from R16 to an older JG. Rename `%USERPROFILE%\Joystick Gremlin\configuration.json` to `configuration.json.bak` and start JG again — see [the FAQ entry](faq/enhanced-bindings-faq.md#i-went-back-to-an-older-joystick-gremlin-and-it-crashes-on-start){ data-preview }.
 
 ### I want to add pedals, a button box, or an SEM
 
@@ -101,9 +113,11 @@ If your issue is not covered above or in those FAQ channels, follow the pinned i
 ## What to Include in Your Post
 
 - Joystick hardware and firmware version
+- Joystick Gremlin version (shown in JG's title bar, e.g. R16.2)
 - Star Citizen patch/build
 - Which profile and XML files you loaded
 - What you expected vs what happened
 - Screenshots of Joystick Gremlin, HIDHide, vJoy, and USB Game Controllers (`joy.cpl`)
+- If Joystick Gremlin showed an error or loaded a blank profile: the file `%USERPROFILE%\Joystick Gremlin\system.log`
 
 Using that format gets faster, more accurate help.

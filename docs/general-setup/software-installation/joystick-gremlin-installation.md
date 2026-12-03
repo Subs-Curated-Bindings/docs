@@ -12,7 +12,7 @@ Joystick Gremlin maps your physical devices to virtual vJoy outputs for Star Cit
 
 ## Install Steps
 
-1. **Uninstall or delete any older Joystick Gremlin first** (R13.x or earlier, and any stray extracted copies in your Downloads folder). These binds require R14.x, and a leftover install *will* bite you later — see the warning below.
+1. **Uninstall or delete any older Joystick Gremlin first** (and any stray extracted copies in your Downloads folder). A leftover install *will* bite you later — see the warning below. The latest release, **R16.2**, loads every current profile; your stick's page lists the minimum version it needs.
 2. Download Joystick Gremlin from the official release source.
 3. Install and launch Joystick Gremlin.
 4. Allow any Windows security prompts if shown.
@@ -20,6 +20,9 @@ Joystick Gremlin maps your physical devices to virtual vJoy outputs for Star Cit
 
 !!! warning "Two JG installs = invisible sticks later"
     HIDHide's allow-list points at a specific `joystick_gremlin.exe` path. If an old install is still around, it's easy to end up with HIDHide allowing the *old* exe while you run the *new* one — then the moment Device Hiding turns on, your sticks vanish from Joystick Gremlin itself. If you ever upgrade or move JG, re-add the new `.exe` in HIDHide's Applications tab. (Not sure which one is running? Right-click JG's taskbar icon — it shows the `.exe` location.)
+
+!!! warning "Going back to an older JG after R16"
+    All Joystick Gremlin versions share one settings file, and R14/R15 can't read what R16 saves in it — they crash on start with `Invalid PropertyType in lookup` or `KeyError: 'dict'`. Before going back, close JG and rename `%USERPROFILE%\Joystick Gremlin\configuration.json` to `configuration.json.bak`. See [the FAQ entry](../../faq/enhanced-bindings-faq.md#i-went-back-to-an-older-joystick-gremlin-and-it-crashes-on-start){ data-preview }.
 
 ## Verify Installation
 

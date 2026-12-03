@@ -65,11 +65,13 @@ This is where we blacklist all physical devices that might interfere with SC.
 
 ## Joystick Gremlin Configuration
 
-1. Open Joystick Gremlin (R14.x — 14.3 or newer; R13 is no longer supported).
-2. Load the Joystick Gremlin profile from your stick's folder. The filename starts with `Joystick Gremlin Profile` and ends in `[R14].xml`. (The other `.xml` files in the folder — the `layout_ENH_*_exported.xml` ones — are for Star Citizen's keybind menu, not JG; don't pick them here.) With the profile loaded, the main window should look like this — your physical stick(s), both vJoy devices, and Keyboard as device tabs:
+1. Open Joystick Gremlin. Every current profile loads in the latest release, **R16.2**. The minimum depends on your stick: Gunfighter and NXT need **R15 or newer**; SOL-R 2, VMAX and MOZA need **R14.3 or newer**. R13 is no longer supported.
+2. Load the Joystick Gremlin profile from your stick's folder. The filename starts with `Joystick Gremlin Profile` and ends in the JG release it was built for, such as `[R15].xml`. (The other `.xml` files in the folder — the `layout_ENH_*_exported.xml` ones — are for Star Citizen's keybind menu, not JG; don't pick them here.) With the profile loaded on R14 or R15, the main window looks like this — your physical stick(s), both vJoy devices, and Keyboard as device tabs:
 
     ![Joystick Gremlin main window with a curated profile loaded — device tabs for the physical stick, vJoy Device 1 and 2, and Keyboard, with a Map to vJoy action shown](../assets/images/general-setup/joystick-gremlin.png)
-3. Run **Tools → Swap Devices** to re-point the profile's bindings onto your physically connected hardware. For each swap: pick the **From profile device** (the device the profile was authored on), pick the matching **To connected device** (the stick you have plugged in), then click **Swap Bindings** — JG reports how many inputs it moved. Do this once per stick, as shown below.
+
+    JG R16 looks different: the tabs are your physical stick(s), **Keyboard** and **Logical Device**, with **Scripts** and **Settings** on the right. **On R16 there should be no vJoy Device tabs.** If you see them, your vJoy Behavior is set to Input — see the warning below this list.
+3. Run **Tools → Swap Devices** to re-point the profile's bindings onto your physically connected hardware. For each swap: pick the **From profile device** (the device the profile was authored on — each entry shows how many actions it carries, such as `VKBsim Gladiator EVO OT L - 73 actions`), pick the matching **To connected device** (the stick you have plugged in), then click **Swap Bindings** — JG reports how many inputs it moved. Do this once per stick, as shown below.
 
     === "First stick"
         ![Swap Devices dialog — first stick: select the profile device, select the connected device, then click Swap Bindings](../assets/images/general-setup/swap-devices-1.png)
@@ -77,12 +79,19 @@ This is where we blacklist all physical devices that might interfere with SC.
     === "Second stick"
         ![Swap Devices dialog — second stick: select the profile device, select the connected device, then click Swap Bindings](../assets/images/general-setup/swap-devices-2.png)
 
-    **Save the profile** afterwards by clicking the Save icon in the toolbar — the page with a down arrow on it. Ctrl+S doesn't work in JG; the toolbar icon is the only save. Without the save you'll redo this every time JG starts.
+    **Save the profile** afterwards: click the Save icon in the toolbar (second from the left — hovering it says *Save current profile*) or use **File → Save Profile**. Ctrl+S doesn't work in JG. Without the save you'll redo this every time JG starts.
 4. Verify each physical input resolves to the expected virtual output in JG's `Input Viewer`.
-5. Activate the profile by clicking the **joystick icon** in the toolbar ( <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" style="vertical-align:text-bottom"><path d="M10 2a2 2 0 0 1-1.5 1.937v5.087c.863.083 1.5.377 1.5.726 0 .414-.895.75-2 .75s-2-.336-2-.75c0-.35.637-.643 1.5-.726V3.937A2 2 0 1 1 10 2"/><path d="M0 9.665v1.717a1 1 0 0 0 .553.894l6.553 3.277a2 2 0 0 0 1.788 0l6.553-3.277a1 1 0 0 0 .553-.894V9.665c0-.1-.06-.19-.152-.23L9.5 6.715v.993l5.227 2.178a.125.125 0 0 1 .001.23l-5.94 2.546a2 2 0 0 1-1.576 0l-5.94-2.546a.125.125 0 0 1 .001-.23L6.5 7.708l-.013-.988L.152 9.435a.25.25 0 0 0-.152.23"/></svg> ). It turns **blue** when the profile is live. If your axes don't move in the Input Viewer, it's off.
+5. Activate the profile by clicking the **joystick icon** in the toolbar ( <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" style="vertical-align:text-bottom"><path d="M10 2a2 2 0 0 1-1.5 1.937v5.087c.863.083 1.5.377 1.5.726 0 .414-.895.75-2 .75s-2-.336-2-.75c0-.35.637-.643 1.5-.726V3.937A2 2 0 1 1 10 2"/><path d="M0 9.665v1.717a1 1 0 0 0 .553.894l6.553 3.277a2 2 0 0 0 1.788 0l6.553-3.277a1 1 0 0 0 .553-.894V9.665c0-.1-.06-.19-.152-.23L9.5 6.715v.993l5.227 2.178a.125.125 0 0 1 .001.23l-5.94 2.546a2 2 0 0 1-1.576 0l-5.94-2.546a.125.125 0 0 1 .001-.23L6.5 7.708l-.013-.988L.152 9.435a.25.25 0 0 0-.152.23"/></svg> ). It lights up when the profile is live — blue on R14 and R15, your theme's accent colour on R16. If your axes don't move in the Input Viewer, it's off.
+
+!!! danger "JG R16: leave vJoy Behavior on Output"
+    JG R16 has a **Settings** tab (top right) with a **vJoy Behavior** section that reads `vJoy 1 is [ ] Output`, one line per vJoy device. **Leave every box unticked, so each line reads Output.** It looks like an "enable vJoy" switch, but it isn't: ticking it makes JG treat that vJoy device as an *input*, when the profiles need it as the *output* they send your sticks to.
+
+    With both set to Input, loading a curated profile crashes with `IndexError: list index out of range` (the error mentions `map_to_vjoy`).
+
+    **Fix:** open the **Settings** tab, untick both boxes, then load the profile again. Once it loads, check the Settings tab once more — it should still say Output — and save. JG reads this setting from the profile that's *already open* while it loads the new one, which is why the crash keeps coming back until the open profile is fixed.
 
 !!! warning "Save after *every* profile edit — not just Swap Devices"
-    This applies to anything you change in JG: device swaps, axis inversions, remaps, added actions. Edits live only in memory until you click the toolbar **Save icon** (the page with a down arrow — Ctrl+S does nothing). Skip the save and your change silently reverts the next time JG restarts — a classic "it worked, then undid itself" support case.
+    This applies to anything you change in JG: device swaps, axis inversions, remaps, added actions. Edits live only in memory until you click the toolbar **Save icon** (second from the left, *Save current profile*) or use **File → Save Profile** — Ctrl+S does nothing. Skip the save and your change silently reverts the next time JG restarts — a classic "it worked, then undid itself" support case.
 
 !!! note
     Run Joystick Gremlin with the same privilege level each launch to avoid inconsistent behavior.
