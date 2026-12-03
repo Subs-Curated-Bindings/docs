@@ -16,7 +16,7 @@ Joystick Gremlin maps your physical devices to virtual vJoy outputs for Star Cit
 2. Download Joystick Gremlin from the official release source.
 3. Install and launch Joystick Gremlin.
 4. Allow any Windows security prompts if shown.
-5. Run with the same privilege level each time (recommended).
+5. Set JG to always run as administrator — without it, keyboard macros and mouse features don't reach Star Citizen. See [Always run Joystick Gremlin as administrator](../software-configuration.md#joystick-gremlin-configuration){ data-preview }.
 
 !!! warning "Two JG installs = invisible sticks later"
     HIDHide's allow-list points at a specific `joystick_gremlin.exe` path. If an old install is still around, it's easy to end up with HIDHide allowing the *old* exe while you run the *new* one — then the moment Device Hiding turns on, your sticks vanish from Joystick Gremlin itself. If you ever upgrade or move JG, re-add the new `.exe` in HIDHide's Applications tab. (Not sure which one is running? Right-click JG's taskbar icon — it shows the `.exe` location.)

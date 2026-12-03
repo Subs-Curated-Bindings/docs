@@ -51,6 +51,10 @@ Nine times out of ten the profile simply isn't **active**. Click the joystick ic
 
 If the profile is on and vJoy responds in Input Viewer but SC still ignores you, re-run the [Star Citizen Setup](general-setup/star-citizen-setup.md){ data-preview } import steps — most often the Clear Bindings file wasn't loaded first.
 
+### Joystick binds work, but keyboard macros or mouse features do nothing
+
+Joystick Gremlin isn't running as administrator. Star Citizen runs as administrator, and Windows blocks keyboard and mouse input from a normal app into it — vJoy binds aren't affected, which is why only these break. Set JG to always run as administrator (see [Software Configuration](general-setup/software-configuration.md#joystick-gremlin-configuration){ data-preview }) and restart it.
+
 ### JG turns my profile off when I alt-tab (or randomly)
 
 Joystick Gremlin deactivates the profile when Windows reports a device change — USB power saving and some hubs fire these events constantly. In JG go to **Settings → Device change behavior** and set it to **Ignore**.

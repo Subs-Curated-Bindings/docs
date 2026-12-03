@@ -93,8 +93,10 @@ This is where we blacklist all physical devices that might interfere with SC.
 !!! warning "Save after *every* profile edit — not just Swap Devices"
     This applies to anything you change in JG: device swaps, axis inversions, remaps, added actions. Edits live only in memory until you click the toolbar **Save icon** (second from the left, *Save current profile*) or use **File → Save Profile** — Ctrl+S does nothing. Skip the save and your change silently reverts the next time JG restarts — a classic "it worked, then undid itself" support case.
 
-!!! note
-    Run Joystick Gremlin with the same privilege level each launch to avoid inconsistent behavior.
+!!! important "Always run Joystick Gremlin as administrator"
+    Star Citizen runs as administrator, and Windows blocks a normal app from sending keyboard or mouse input to it. So unless JG runs as administrator too, **every keyboard macro and every mouse feature in the profile silently does nothing in game** — for example the 3rd-person camera pan on the mini-stick. The vJoy joystick binds still work, which makes this easy to miss.
+
+    Set it once: right-click `joystick_gremlin.exe` → **Properties** → **Compatibility** → tick **Run this program as an administrator** → **OK**. From then on JG asks for admin (a Windows UAC prompt) every time it starts. If you move or update JG, set it again on the new `.exe`.
 
 ## Quick Validation Before Launching Star Citizen
 
