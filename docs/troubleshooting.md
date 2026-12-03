@@ -84,7 +84,7 @@ If the error references a `.py` file or a path like `E:\...` that doesn't exist 
 
 ### Loading the profile crashes with `IndexError: list index out of range`
 
-JG R16's **Settings → vJoy Behavior** is set to *Input*. Untick both boxes so they read **Output**, then load the profile again — see [the FAQ entry](faq/enhanced-bindings-faq.md#loading-the-profile-crashes-with-indexerror-list-index-out-of-range){ data-preview }.
+JG R16's **Settings → vJoy Behavior** is set to *Input*. The same setting makes Map to vJoy show red "No vJoy devices available." text. Untick both boxes so they read **Output**, save, then load the profile again — see [the FAQ entry](faq/enhanced-bindings-faq.md#loading-the-profile-crashes-with-indexerror-list-index-out-of-range){ data-preview }.
 
 ### The profile loads but the mode says "Default" and nothing is bound
 

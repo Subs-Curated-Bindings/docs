@@ -71,6 +71,8 @@ This one is a setting in Joystick Gremlin R16, not a broken profile. Open JG's *
 
 Untick both boxes, then load the profile again. Once it loads, check the Settings tab once more and save. Full details are in the [vJoy Behavior warning](../general-setup/software-configuration.md#joystick-gremlin-configuration){ data-preview }.
 
+The same setting causes red **"No vJoy devices available."** text when you add or edit a **Map to vJoy** action: JG only offers vJoy devices set to Output there. The setting is saved inside the profile file, so if you saved the profile while the boxes were ticked, it comes back every time you load it — untick them and **save the profile**.
+
 !!! tip
     On R16 you should **not** see "vJoy Device 1" or "vJoy Device 2" tabs next to your sticks. If you do, this setting is the reason.
 
